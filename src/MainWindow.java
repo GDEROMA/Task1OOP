@@ -1,11 +1,13 @@
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JFrame;
 
 public class MainWindow extends JFrame {
     private final DrawPanel panel;
 
-    public MainWindow() throws HeadlessException {
-        panel = new DrawPanel(this.getWidth(), this.getHeight(), 600);
-        this.add(panel);
+    public MainWindow() {
+        panel = new DrawPanel(Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT,
+                Constants.TIMER_DELAY_MS);
+        add(panel);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setSize(Constants.WINDOW_WIDTH, Constants.WINDOW_HEIGHT);
     }
 }

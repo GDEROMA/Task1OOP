@@ -1,49 +1,48 @@
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JPanel;
+import javax.swing.Timer;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class DrawPanel extends JPanel implements ActionListener {
-
-    private final int PANEL_WIDTH;
-    private final int PANEL_HEIGHT;
-    private final int TIMER_DELAY;
     private final Timer timer;
-    private final Cat cat;
-
-    private boolean mouthOpen = false;
+    private final Scene scene;
 
     public DrawPanel(final int width, final int height, final int timerDelay) {
-        this.PANEL_WIDTH = width;
-        this.PANEL_HEIGHT = height;
-        this.TIMER_DELAY = timerDelay;
-        timer = new Timer(TIMER_DELAY, this);
-        timer.start();
-
-        this.cat = new Cat(200, 200, 200, 260, Color.ORANGE);
+        setPreferredSize(new Dimension(width, height));
+        scene = new Scene();
+        timer = new Timer(timerDelay, this);
     }
 
     @Override
-    public void paint(final Graphics gr) {
-        super.paint(gr);
+    public void addNotify() {
+        super.addNotify();
+        timer.start();
+    }
 
-        cat.drawEars(gr);
-        cat.drawHead(gr);
-        cat.drawEyes(gr);
-        cat.drawMouth(gr, mouthOpen);
-        cat.drawNose(gr);
-        cat.drawWhiskers(gr);
-        cat.drawBowl(gr);
+    @Override
+    public void removeNotify() {
+        timer.stop();
+        super.removeNotify();
+    }
 
-        if (mouthOpen) {
-            cat.drawMeow(gr);
+    @Override
+    protected void paintComponent(final Graphics gr) {
+        super.paintComponent(gr);
+        Graphics2D g = (Graphics2D) gr.create();
+        try {
+            scene.draw(g);
+        } finally {
+            g.dispose();
         }
     }
 
     @Override
     public void actionPerformed(final ActionEvent e) {
         if (e.getSource() == timer) {
-            mouthOpen = !mouthOpen;
+            scene.update();
             repaint();
         }
     }

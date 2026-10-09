@@ -1,12 +1,13 @@
 import java.awt.*;
 
-public class Cat {
+public class Cat implements SceneObject {
 
     private int x;
     private int y;
     private int width;
     private int height;
     private Color color;
+    private boolean mouthOpen;
 
     public Cat(final int x, final int y, final int width, final int height, final Color color) {
         this.x = x;
@@ -36,7 +37,30 @@ public class Cat {
         this.color = color;
     }
 
-    public void drawHead(final Graphics gr) {
+    public boolean isMouthOpen() {
+        return mouthOpen;
+    }
+
+    @Override
+    public void update() {
+        mouthOpen = !mouthOpen;
+    }
+
+    @Override
+    public void draw(final Graphics2D g) {
+        drawEars(g);
+        drawHead(g);
+        drawEyes(g);
+        drawMouth(g);
+        drawNose(g);
+        drawWhiskers(g);
+
+        if (mouthOpen) {
+            drawMeow(g);
+        }
+    }
+
+    private void drawHead(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
 
         g.setColor(this.color);
@@ -45,7 +69,7 @@ public class Cat {
         g.drawOval(this.x, this.y, this.width, (int) (0.8 * this.height));
     }
 
-    public void drawEyes(final Graphics gr) {
+    private void drawEyes(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
 
         g.setColor(Color.WHITE);
@@ -57,7 +81,7 @@ public class Cat {
         g.fillOval((int) (this.x + 0.7 * this.width), (int) (this.y + 0.2 * this.height), (int) (0.1 * this.width), (int) (0.08 * this.height));
     }
 
-    public void drawMouth(final Graphics gr, final boolean mouthOpen) {
+    private void drawMouth(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
         int centerX = (int) (this.x + 0.5 * this.width);
 
@@ -81,7 +105,7 @@ public class Cat {
         }
     }
 
-    public void drawNose(final Graphics gr) {
+    private void drawNose(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
 
         g.setColor(Color.PINK);
@@ -90,7 +114,7 @@ public class Cat {
         g.drawOval((int) (this.x + 0.45 * this.width), (int) (this.y + 0.4 * this.height), (int) (0.1 * this.width), (int) (0.1 * this.height));
     }
 
-    public void drawWhiskers(final Graphics gr) {
+    private void drawWhiskers(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
         g.setColor(Color.BLACK);
 
@@ -103,7 +127,7 @@ public class Cat {
         g.drawLine((int) (this.x + 0.55 * this.width), (int) (this.y + 0.45 * this.height), (int) (this.x + 1.15 * this.width), (int) (this.y + 0.57 * this.height));
     }
 
-    public void drawEars(final Graphics gr) {
+    private void drawEars(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
 
         int[] leftEarX = {
@@ -136,29 +160,7 @@ public class Cat {
         g.drawPolygon(rightEarX, rightEarY, 3);
     }
 
-    public void drawBowl(final Graphics gr) {
-        Graphics2D g = (Graphics2D) gr;
-
-        g.setColor(new Color(210, 80, 55));
-        g.fillPolygon(
-                new int[]{475, 625, 607, 493},
-                new int[]{377, 377, 440, 440},
-                4
-        );
-        g.setColor(Color.BLACK);
-        g.drawPolygon(
-                new int[]{475, 625, 607, 493},
-                new int[]{377, 377, 440, 440},
-                4
-        );
-
-        g.setColor(new Color(120, 72, 35));
-        g.fillOval(475, 365, 150, 28);
-        g.setColor(Color.BLACK);
-        g.drawOval(475, 365, 150, 28);
-    }
-
-    public void drawMeow(final Graphics gr) {
+    private void drawMeow(final Graphics gr) {
         Graphics2D g = (Graphics2D) gr;
         g.setColor(Color.BLACK);
         g.drawString("Meow!", 420, 190);
